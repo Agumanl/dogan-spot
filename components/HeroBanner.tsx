@@ -7,16 +7,8 @@ const serif = Fraunces({
   display: "swap",
 });
 
-// Arka plan görseli. Kendi görselinizi kullanmak için:
-// 1) dosyayı public/images/bg-hero.jpg olarak kaydedin,
-// 2) aşağıdaki HERO_IMAGE değerini "/images/bg-hero.jpg" yapın ve
-// 3) HERO_SRCSET değerini undefined yapın.
-const HERO_IMAGE_BASE =
-  "https://images.unsplash.com/photo-1555041469-a586c61ea9bc";
-const HERO_IMAGE = `${HERO_IMAGE_BASE}?q=80&auto=format&fit=crop&w=1920`;
-const HERO_SRCSET: string | undefined = [960, 1440, 1920]
-  .map((w) => `${HERO_IMAGE_BASE}?q=80&auto=format&fit=crop&w=${w} ${w}w`)
-  .join(", ");
+const HERO_IMAGE = "/images/bg-hero.jpg";
+const HERO_SRCSET: string | undefined = undefined;
 
 const SELL_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "Merhaba, satmak istediğim eşyalar için fiyat teklifi almak istiyorum.",
@@ -57,7 +49,7 @@ export function HeroBanner() {
       {/* Koyu kahve karartma katmanı: yazıların okunaklı kalmasını sağlar */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[#2C1A1D]/85"
+        className="absolute inset-0 -z-10 bg-[#2C1A1D]/85 md:bg-[linear-gradient(to_right,rgba(44,26,29,0.95),rgba(44,26,29,0.8)_50%,rgba(44,26,29,0.4))]"
       />
 
       <div className="mx-auto max-w-6xl px-4 pb-10 pt-16 md:pb-14 md:pt-24 lg:pt-28">
