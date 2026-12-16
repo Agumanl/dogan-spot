@@ -1,5 +1,11 @@
 import { serif } from "@/lib/fonts";
-import { WHATSAPP_NUMBER } from "@/lib/site";
+import {
+  ADDRESS_LINES,
+  MAPS_URL,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  WHATSAPP_NUMBER,
+} from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -18,12 +24,18 @@ export function SiteFooter() {
         <div>
           <h2 className="text-sm font-semibold">Mağaza</h2>
           <address className="mt-2 text-sm not-italic leading-relaxed text-[#F5EBE0]/70">
-            Örnek Mah. Sanayi Cad. No: 12
+            {ADDRESS_LINES[0]}
             <br />
-            Çankaya / Ankara
-            <br />
-            Pazartesi–Cumartesi, 09.30–19.00
+            {ADDRESS_LINES[1]}
           </address>
+          <a
+            href={MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex text-sm font-medium text-[#D7BBA8] underline-offset-4 hover:text-[#F5EBE0] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F5EBE0]"
+          >
+            Haritada aç
+          </a>
         </div>
 
         <div>
@@ -31,10 +43,10 @@ export function SiteFooter() {
           <ul className="mt-2 space-y-2 text-sm text-[#F5EBE0]/70">
             <li>
               <a
-                href="tel:+905550000000"
+                href={`tel:${PHONE_TEL}`}
                 className="hover:text-[#F5EBE0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F5EBE0]"
               >
-                +90 555 000 00 00
+                {PHONE_DISPLAY}
               </a>
             </li>
             <li>

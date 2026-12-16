@@ -1,5 +1,21 @@
-/** Ülke kodu ile başlayan, boşluksuz numara. Örn: 90 555 000 00 00 */
-export const WHATSAPP_NUMBER = "905550000000";
+/** Ülke kodu ile başlayan, boşluksuz numara (WhatsApp bağlantıları bunu kullanır). */
+export const WHATSAPP_NUMBER = "905344030605";
+
+/** Sitede görünen telefon numarası ve arama bağlantısı (tel:) için biçim. */
+export const PHONE_DISPLAY = "0534 403 06 05";
+export const PHONE_TEL = "+905344030605";
+
+/** Mağaza adresi */
+export const ADDRESS_LINES = [
+  "Tınaztepe, Libya Cd. No: 15/C",
+  "06660 Çankaya / Ankara",
+] as const;
+export const ADDRESS_FULL = "Tınaztepe, Libya Cd. No: 15/C, 06660 Çankaya/Ankara";
+
+/** Google Haritalar'da adresi açan bağlantı. */
+export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  ADDRESS_FULL,
+)}`;
 
 export const SITE_NAME = "Doğan Spot";
 
