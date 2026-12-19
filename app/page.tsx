@@ -47,6 +47,11 @@ export default async function HomePage() {
     ).length;
   }
 
+  // Ürün listesindeki filtre çiplerinde de yalnızca içinde ürün olan kategoriler görünür
+  const catalogCategories = productCategories.filter(
+    (c) => (counts[c.slug] ?? 0) > 0,
+  );
+
   return (
     // overflow-x-clip: içerik taşsa bile sayfa yatay yalpalamaz (sticky header bozulmaz)
     <div
@@ -57,16 +62,16 @@ export default async function HomePage() {
       <main>
         <HeroBanner />
 
-        {/* Satılık ürün kategorileri */}
-        <CategoryGrid categories={gridCategories} counts={counts} />
-
-        {/* Hizmetlerimiz: Sanity'deki hizmet belgelerinden, /hizmetler/[slug] sayfalarına bağlanır */}
+        {/* Hizmetlerimiz: ürün kategorilerinin üstünde; Sanity'deki hizmet belgelerinden gelir, /hizmetler/[slug] sayfalarına bağlanır */}
         <HomeServices services={services} />
+
+        {/* Satılık ürün kategorileri: önce ürünü olanlar, diğerleri "Daha fazla kategori" ile açılır */}
+        <CategoryGrid categories={gridCategories} counts={counts} />
 
         {/* Ürün listesi, arama ve filtreleme */}
         <Catalog
           products={products}
-          categories={productCategories}
+          categories={catalogCategories}
           loadFailed={loadFailed}
         />
 
