@@ -64,12 +64,12 @@ export function About() {
       <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
         <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-14">
           <div>
-            <h2
+            <h4
               id="hakkimizda-baslik"
               className={`${serif.className} text-3xl font-semibold tracking-tight sm:text-4xl`}
             >
               Hakkımızda
-            </h2>
+            </h4>
             <p className="mt-2 text-lg font-medium text-[#8D6E63]">
               Ankara&apos;da ikinci el eşya alım satım
             </p>
@@ -123,9 +123,9 @@ export function About() {
 
         {/* Hizmet verilen ilçeler */}
         <div className="mt-12 border-t border-[#2C1A1D]/15 pt-10">
-          <h3 className={`${serif.className} text-2xl font-semibold`}>
+          <h4 className={`${serif.className} text-2xl font-semibold`}>
             Ankara&apos;da hizmet verdiğimiz ilçeler
-          </h3>
+          </h4>
           <ul className="mt-5 flex flex-wrap gap-2">
             {DISTRICTS.map((district) => (
               <li

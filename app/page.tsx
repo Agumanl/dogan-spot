@@ -2,24 +2,29 @@ import { About } from "@/components/About";
 import { Catalog } from "@/components/Catalog";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { Header } from "@/components/Header";
+import { HomeServices } from "@/components/HomeServices";
 import { HeroBanner } from "@/components/HeroBanner";
 import { SellSteps } from "@/components/SellSteps";
 import { SiteFooter } from "@/components/SiteFooter";
 import { sans } from "@/lib/fonts";
-import { getCategories, getProducts } from "@/sanity/lib/queries";
+import { getCategories, getProducts, getServices } from "@/sanity/lib/queries";
 import type { CategorySummary, Product } from "@/types/product";
+import type { ServiceSummary } from "@/types/service";
 
 // Bu dosya bir sunucu bileşenidir ("use client" yok):
 // ürünler ve kategoriler sunucuda Sanity'den çekilir, böylece HTML içinde hazır gelir (SEO için iyi).
 export default async function HomePage() {
   let products: Product[] = [];
   let categories: CategorySummary[] = [];
+  let services: ServiceSummary[] = [];
   let loadFailed = false;
 
   try {
-    [products, categories] = await Promise.all([
+    [products, categories, services] = await Promise.all([
       getProducts(),
       getCategories(),
+      // Hizmetler alınamazsa ürün listesi etkilenmesin diye hata burada yutulur
+      getServices().catch(() => [] as ServiceSummary[]),
     ]);
   } catch (error) {
     console.error("Sanity verisi alınamadı:", error);
@@ -29,6 +34,10 @@ export default async function HomePage() {
   const productCategories = categories.filter(
     (c) => c.categoryType === "product",
   );
+
+  // Hizmet belgeleri (Studio > Hizmet) varsa "Hizmetlerimiz" bölümü onlardan gelir;
+  // yoksa eski, kategori tabanlı hizmet kutuları yedek olarak gösterilmeye devam eder.
+  const gridCategories = services.length > 0 ? productCategories : categories;
 
   // Kategori kutularında gösterilecek ürün sayıları (kategori adresine göre)
   const counts: Record<string, number> = {};
@@ -48,8 +57,11 @@ export default async function HomePage() {
       <main>
         <HeroBanner />
 
-        {/* Satılık ürün kategorileri + alım & ekspertiz hizmetleri */}
-        <CategoryGrid categories={categories} counts={counts} />
+        {/* Satılık ürün kategorileri */}
+        <CategoryGrid categories={gridCategories} counts={counts} />
+
+        {/* Hizmetlerimiz: Sanity'deki hizmet belgelerinden, /hizmetler/[slug] sayfalarına bağlanır */}
+        <HomeServices services={services} />
 
         {/* Ürün listesi, arama ve filtreleme */}
         <Catalog

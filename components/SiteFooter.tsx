@@ -10,6 +10,8 @@ import {
 export function SiteFooter() {
   return (
     <footer id="iletisim" className="scroll-mt-20 bg-[#2C1A1D] text-[#F5EBE0]">
+      {/* Görünmez üst başlık: sayfada H2/H3'ten doğrudan H4'e atlanmasını önler, görünümü etkilemez */}
+      <h3 className="sr-only">Mağaza ve iletişim bilgileri</h3>
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
         <div>
           <p className={`${serif.className} text-2xl font-semibold`}>
@@ -22,7 +24,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold">Mağaza</h2>
+          <h4 className="text-sm font-semibold">Mağaza</h4>
           <address className="mt-2 text-sm not-italic leading-relaxed text-[#F5EBE0]/70">
             {ADDRESS_LINES[0]}
             <br />
@@ -39,7 +41,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold">İletişim</h2>
+          <h4 className="text-sm font-semibold">İletişim</h4>
           <ul className="mt-2 space-y-2 text-sm text-[#F5EBE0]/70">
             <li>
               <a
